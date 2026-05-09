@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'thai': ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#6366f1',
+                        'secondary': '#8b5cf6',
+                        'accent': '#06b6d4',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .profile-image {
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+            border: 4px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* Tab styles */
+        .tab-btn {
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn.active {
+            border-bottom: 3px solid #6366f1;
+            color: #6366f1;
+            font-weight: 700;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Tool icon pill */
+        .tool-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #374151;
+            transition: all 0.25s;
+            white-space: nowrap;
+        }
+
+        .tool-pill:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.13);
+        }
+
+        .skill-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Section tabs for skills */
+        .skills-tab-btn {
+            padding: 8px 20px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.25s;
+            background: #f1f5f9;
+            color: #64748b;
+            border: none;
+            cursor: pointer;
+        }
+
+        .skills-tab-btn.active {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+        }
+
+        .skills-pane {
+            display: none;
+        }
+
+        .skills-pane.active {
+            display: flex;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: white;
+            width: 95%;
+            max-width: 1100px;
+            max-height: 90vh;
+            border-radius: 24px;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            transition: all 0.2s;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+            background: #f1f5f9;
+        }
+
+        .project-tag {
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #f1f5f9;
+            color: #6366f1;
+        }
+
+        .gallery-main {
+            width: 100%;
+            height: 350px;
+            background: #f8fafc;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .gallery-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .gallery-thumbs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .thumb-item {
+            aspect-ratio: 16/9;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .thumb-item.active {
+            border-color: #6366f1;
+        }
+
+        .thumb-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body class="font-thai bg-gray-50 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-primary">บุญมา ปงคำ</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-primary transition-colors">หน้าแรก</a>
+                    <a href="#about" class="text-gray-700 hover:text-primary transition-colors">เกี่ยวกับ</a>
+                    <a href="#skills" class="text-gray-700 hover:text-primary transition-colors">ทักษะ</a>
+                    <a href="#portfolio" class="text-gray-700 hover:text-primary transition-colors">ผลงาน</a>
+                    <a href="#education" class="text-gray-700 hover:text-primary transition-colors">การศึกษา</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary transition-colors">ติดต่อ</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobileMenuBtn" class="text-gray-700"><i class="fas fa-bars text-xl"></i></button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <div class="flex flex-col space-y-3 pt-2 border-t border-gray-100">
+                    <a href="#home"
+                        class="text-gray-700 hover:text-primary transition-colors py-1 mobile-nav-link">หน้าแรก</a>
+                    <a href="#about"
+                        class="text-gray-700 hover:text-primary transition-colors py-1 mobile-nav-link">เกี่ยวกับ</a>
+                    <a href="#skills"
+                        class="text-gray-700 hover:text-primary transition-colors py-1 mobile-nav-link">ทักษะ</a>
+                    <a href="#portfolio"
+                        class="text-gray-700 hover:text-primary transition-colors py-1 mobile-nav-link">ผลงาน</a>
+                    <a href="#education"
+                        class="text-gray-700 hover:text-primary transition-colors py-1 mobile-nav-link">การศึกษา</a>
+                    <a href="#contact"
+                        class="text-gray-700 hover:text-primary transition-colors py-1 mobile-nav-link">ติดต่อ</a>
+                </div>
+            </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen gradient-bg flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0">
+            <div class="floating absolute top-20 left-10 w-20 h-20 bg-white/10 rounded-full"></div>
+            <div class="floating absolute top-40 right-20 w-16 h-16 bg-white/10 rounded-full"
+                style="animation-delay:1s;"></div>
+            <div class="floating absolute bottom-20 left-20 w-24 h-24 bg-white/10 rounded-full"
+                style="animation-delay:2s;"></div>
+            <div class="floating absolute bottom-40 right-10 w-12 h-12 bg-white/10 rounded-full"
+                style="animation-delay:0.5s;"></div>
+        </div>
+
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="fade-in">
+                <div class="profile-image w-48 h-48 rounded-full mx-auto mb-8">
+                    <img src="boonma1.jpg" alt="บุญมา ปงคำ">
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                    สวัสดีครับ <br>
+                    <span class="text-yellow-300">บุญมา ปงคำ</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-white/90 mb-4 max-w-2xl mx-auto">
+                    นักศึกษาสาขาคอมพิวเตอร์ธุรกิจ มหาวิทยาลัยราชภัฏเชียงใหม่
+                </p>
+                <div class="flex justify-center gap-4 mb-8 flex-wrap">
+                    <span class="bg-white/20 text-white px-5 py-2 rounded-full text-sm font-semibold backdrop-blur-sm">
+                        <i class="fas fa-code mr-2"></i>Web Developer
+                    </span>
+                    <span class="bg-white/20 text-white px-5 py-2 rounded-full text-sm font-semibold backdrop-blur-sm">
+                        <i class="fas fa-headset mr-2"></i>IT Support
+                    </span>
+                </div>
+                <div class="space-x-4">
+                    <a href="#about"
+                        class="inline-block bg-white text-primary px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-all transform hover:scale-105">
+                        เรียนรู้เพิ่มเติม
+                    </a>
+                    <a href="#contact"
+                        class="inline-block border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-primary transition-all transform hover:scale-105">
+                        ติดต่อฉัน
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">เกี่ยวกับตัวฉัน</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6">
+                        <h3 class="text-2xl font-semibold text-gray-800">ยินดีที่ได้รู้จัก!</h3>
+                        <p class="text-gray-600 text-lg leading-relaxed">
+                            ฉันชื่อ <strong>บุญมา ปงคำ</strong> เป็นนักศึกษาสาขาคอมพิวเตอร์ธุรกิจ
+                            ที่มหาวิทยาลัยราชภัฏเชียงใหม่ มีความสนใจและความเชี่ยวชาญใน
+                            <strong>Web Development</strong> และ <strong>IT Support</strong>
+                        </p>
+                        <p class="text-gray-600 text-lg leading-relaxed">
+                            มีประสบการณ์การพัฒนาเว็บแอปพลิเคชันทั้ง Frontend และ Backend
+                            รวมถึงการให้บริการสนับสนุนด้านไอทีและการบริหารจัดการระบบ
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-4 pt-6">
+                            <div class="text-center p-4 bg-gray-50 rounded-lg">
+                                <i class="fas fa-code text-3xl text-primary mb-2"></i>
+                                <h4 class="font-semibold text-gray-800">Web Developer</h4>
+                                <p class="text-sm text-gray-600">Full Stack</p>
+                            </div>
+                            <div class="text-center p-4 bg-gray-50 rounded-lg">
+                                <i class="fas fa-headset text-3xl text-secondary mb-2"></i>
+                                <h4 class="font-semibold text-gray-800">IT Support</h4>
+                                <p class="text-sm text-gray-600">System & Network</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <div class="relative">
+                            <div
+                                class="w-full h-96 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center text-white text-8xl shadow-2xl">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <div
+                                class="absolute -bottom-6 -right-6 w-24 h-24 bg-accent rounded-full flex items-center justify-center text-white text-2xl shadow-lg">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">ทักษะและความสามารถ</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto"></div>
+            </div>
+
+            <div class="max-w-5xl mx-auto">
+
+                <!-- Programming Skills Tabs -->
+                <div class="mb-6 flex justify-center gap-3 flex-wrap" id="skillsTabBar">
+                    <button class="skills-tab-btn active" data-target="frontend">Frontend</button>
+                    <button class="skills-tab-btn" data-target="backend">Backend</button>
+                    <button class="skills-tab-btn" data-target="database">Database</button>
+                    <button class="skills-tab-btn" data-target="itsupport-skills">IT Support</button>
+                </div>
+
+                <!-- Frontend -->
+                <div id="frontend" class="skills-pane active flex-wrap gap-4 justify-center mb-10">
+                    <div class="card-hover bg-white rounded-2xl shadow p-6 flex flex-col items-center w-36">
+                        <i class="fab fa-react text-4xl text-cyan-500 mb-2"></i>
+                        <span class="font-semibold text-gray-800">React</span>
+                    </div>
+                    <div class="card-hover bg-white rounded-2xl shadow p-6 flex flex-col items-center w-36">
+                        <i class="fab fa-js-square text-4xl text-yellow-400 mb-2"></i>
+                        <span class="font-semibold text-gray-800">JavaScript</span>
+                    </div>
+                    <div class="card-hover bg-white rounded-2xl shadow p-6 flex flex-col items-center w-36">
+                        <i class="fab fa-python text-4xl text-blue-500 mb-2"></i>
+                        <span class="font-semibold text-gray-800">Python</span>
+                    </div>
+                </div>
+
+                <!-- Backend -->
+                <div id="backend" class="skills-pane flex-wrap gap-4 justify-center mb-10">
+                    <div class="card-hover bg-white rounded-2xl shadow p-6 flex flex-col items-center w-36">
+                        <i class="fab fa-php text-4xl text-indigo-500 mb-2"></i>
+                        <span class="font-semibold text-gray-800">PHP</span>
+                    </div>
+                    <div class="card-hover bg-white rounded-2xl shadow p-6 flex flex-col items-center w-36">
+                        <i class="fab fa-node-js text-4xl text-green-500 mb-2"></i>
+                        <span class="font-semibold text-gray-800">Node.js</span>
+                    </div>
+                    <div class="card-hover bg-white rounded-2xl shadow p-6 flex flex-col items-center w-36">
+                        <!-- Golang gopher icon via text -->
+                        <svg class="mb-2" width="40" height="40" viewBox="0 0 128 128"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="64" cy="64" r="60" fill="#00ADD8" /><text x="50%" y="58%"
+                                dominant-baseline="middle" text-anchor="middle" font-size="52" fill="white">Go</text>
+                        </svg>
+                        <span class="font-semibold text-gray-800">Golang</span>
+                    </div>
+                    <div class="card-hover bg-white rounded-2xl shadow p-6 flex flex-col items-center w-36">
+                        <i class="fab fa-js text-4xl text-yellow-500 mb-2"></i>
+                        <span class="font-semibold text-gray-800">JavaScript</span>
+                    </div>
+                </div>
+
+                <!-- Database -->
+                <div id="database" class="skills-pane flex-wrap gap-4 justify-center mb-10">
+                    <div class="card-hover bg-white rounded-2xl shadow p-6 flex flex-col items-center w-36">
+                        <i class="fas fa-database text-4xl text-orange-500 mb-2"></i>
+                        <span class="font-semibold text-gray-800">SQL</span>
+                    </div>
+                    <div class="card-hover bg-white rounded-2xl shadow p-6 flex flex-col items-center w-36">
+                        <i class="fas fa-database text-4xl text-blue-600 mb-2"></i>
+                        <span class="font-semibold text-gray-800">MySQL</span>
+                    </div>
+                    <div class="card-hover bg-white rounded-2xl shadow p-6 flex flex-col items-center w-36">
+                        <i class="fab fa-docker text-4xl text-sky-500 mb-2"></i>
+                        <span class="font-semibold text-gray-800">Docker</span>
+                    </div>
+                </div>
+
+                <!-- IT Support -->
+                <div id="itsupport-skills" class="skills-pane flex-wrap gap-5 justify-center mb-10">
+
+                    <div class="card-hover bg-white rounded-2xl shadow p-5 flex flex-col items-center text-center w-44">
+                        <div class="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center mb-3">
+                            <i class="fas fa-network-wired text-2xl text-blue-600"></i>
+                        </div>
+                        <span class="font-semibold text-gray-800 mb-1">Network</span>
+                        <span class="text-xs text-gray-500">VLAN · Switch · Access Point</span>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl shadow p-5 flex flex-col items-center text-center w-44">
+                        <div class="w-14 h-14 rounded-full bg-sky-100 flex items-center justify-center mb-3">
+                            <i class="fab fa-windows text-2xl text-sky-600"></i>
+                        </div>
+                        <span class="font-semibold text-gray-800 mb-1">Windows OS</span>
+                        <span class="text-xs text-gray-500">ติดตั้ง & ตั้งค่าระบบปฏิบัติการและซอฟต์แวร์</span>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl shadow p-5 flex flex-col items-center text-center w-44">
+                        <div class="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center mb-3">
+                            <i class="fas fa-desktop text-2xl text-green-600"></i>
+                        </div>
+                        <span class="font-semibold text-gray-800 mb-1">Hardware</span>
+                        <span class="text-xs text-gray-500">ดูแล ตรวจเช็ค ซ่อมแซม คอมพิวเตอร์ & Printer</span>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl shadow p-5 flex flex-col items-center text-center w-44">
+                        <div class="w-14 h-14 rounded-full bg-red-100 flex items-center justify-center mb-3">
+                            <i class="fas fa-video text-2xl text-red-600"></i>
+                        </div>
+                        <span class="font-semibold text-gray-800 mb-1">CCTV</span>
+                        <span class="text-xs text-gray-500">ติดตั้งและดูแลระบบกล้องวงจรปิด</span>
+                    </div>
+
+                    <div class="card-hover bg-white rounded-2xl shadow p-5 flex flex-col items-center text-center w-44">
+                        <div class="w-14 h-14 rounded-full bg-purple-100 flex items-center justify-center mb-3">
+                            <i class="fas fa-comments text-2xl text-purple-600"></i>
+                        </div>
+                        <span class="font-semibold text-gray-800 mb-1">Tech Communication</span>
+                        <span class="text-xs text-gray-500">อธิบายเรื่องเทคนิคยากให้คนทั่วไปเข้าใจง่าย</span>
+                    </div>
+
+                </div>
+
+                <!-- Tools & Programs -->
+                <div class="mt-12">
+                    <h3 class="text-2xl font-bold text-gray-800 text-center mb-8">เครื่องมือและโปรแกรมที่ใช้</h3>
+
+                    <div class="flex flex-wrap gap-3 justify-center">
+
+                        <!-- Cloud & Infra -->
+                        <div class="tool-pill">
+                            <img src="https://cdn.simpleicons.org/render/46E3B7" width="20" height="20" alt="Render"
+                                style="display:block;">
+                            Render
+                        </div>
+
+                        <div class="tool-pill">
+                            <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path fill="#4285F4"
+                                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                                <path fill="#34A853"
+                                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                                <path fill="#FBBC05"
+                                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" />
+                                <path fill="#EA4335"
+                                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                            </svg>
+                            Google Cloud
+                        </div>
+
+                        <div class="tool-pill">
+                            <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.012 7.51c.015.985 1.26 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.578L11.9 1.036z"
+                                    fill="#3ECF8E" />
+                            </svg>
+                            Supabase
+                        </div>
+
+                        <div class="tool-pill">
+                            <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path fill="#F05032"
+                                    d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-2.014L12.86 8.875v6.994c.138.070.268.173.373.281.715.714.715 1.877 0 2.591-.714.716-1.877.716-2.591 0-.715-.714-.715-1.877 0-2.591.174-.174.383-.299.609-.375V8.797c-.226-.076-.434-.198-.609-.375-.548-.546-.674-1.342-.396-2.022L7.105 3.787.45 10.445c-.604.605-.604 1.582 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187" />
+                            </svg>
+                            Git
+                        </div>
+
+                        <div class="tool-pill">
+                            <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path fill="#181717"
+                                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                            </svg>
+                            GitHub
+                        </div>
+
+                        <div class="tool-pill">
+                            <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path fill="#0052CC"
+                                    d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.004-1.005zm5.723-5.756H5.757a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.762a1.005 1.005 0 0 0-1.022-1.005zM23.012 0H11.47a5.215 5.215 0 0 0 5.214 5.215h2.129v2.057A5.215 5.215 0 0 0 24.016 12.47V1.005A1.005 1.005 0 0 0 23.012 0z" />
+                            </svg>
+                            Jira
+                        </div>
+
+                        <div class="tool-pill">
+                            <img src="microsoftoffice.png" width="20" height="20" alt="Microsoft Office"
+                                style="object-fit:contain;">
+                            Microsoft Office
+                        </div>
+
+                        <div class="tool-pill">
+                            <img src="adobe.png" width="20" height="20" alt="Adobe" style="object-fit:contain;">
+                            Adobe
+                        </div>
+
+                        <div class="tool-pill">
+                            <img src="info.png" width="20" height="20" alt="MagicInfo" style="object-fit:contain;">
+                            MagicInfo
+                        </div>
+
+                        <div class="tool-pill">
+                            <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path fill="#007ACC"
+                                    d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 19.923V4.077a1.5 1.5 0 0 0-.85-1.49zm-5 15.443l-6.98-6.03 6.98-6.03v12.06z" />
+                            </svg>
+                            VS Code
+                        </div>
+
+                        <div class="tool-pill">
+                            <img src="https://cdn.simpleicons.org/googlegemini/4285F4" width="20" height="20"
+                                alt="Gemini" style="display:block;">
+                            Gemini
+                        </div>
+
+                        <div class="tool-pill">
+                            <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path fill="#10a37f"
+                                    d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0L4.69 14.114A4.501 4.501 0 0 1 2.34 7.896zm16.597 3.855l-5.843-3.387L15.115 7.2a.076.076 0 0 1 .071 0l4.117 2.379a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.39-.655zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .033-.062l4.117-2.379a4.5 4.5 0 0 1 6.437 4.671zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057v-5.583a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 9.93a.795.795 0 0 0-.393.681zm1.097-2.365l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5z" />
+                            </svg>
+                            GPT
+                        </div>
+
+                        <div class="tool-pill">
+                            <img src="https://cdn.simpleicons.org/anthropic/D4A27F" width="20" height="20" alt="Claude"
+                                style="display:block;">
+                            Claude
+                        </div>
+
+                        <div class="tool-pill">
+                            <img src="https://cdn.simpleicons.org/windsurf/43A7FD" width="20" height="20" alt="Windsurf"
+                                style="display:block;" onerror="this.src='https://cdn.simpleicons.org/codeium/43A7FD'">
+                            Windsurf
+                        </div>
+
+                        <div class="tool-pill">
+                            <img src="https://cdn.simpleicons.org/cursor/000000" width="20" height="20" alt="Cursor"
+                                style="display:block;">
+                            Cursor
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">ผลงาน</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mb-4"></div>
+                <p class="text-gray-500">เลือกหมวดหมู่ผลงานที่ต้องการดู</p>
+            </div>
+
+            <!-- Portfolio Tabs -->
+            <div class="flex justify-center gap-4 mb-10 border-b border-gray-200 pb-0">
+                <button class="tab-btn active px-6 py-3 text-gray-600 font-semibold" data-tab="webdev">
+                    <i class="fas fa-code mr-2"></i>Web Development
+                </button>
+                <button class="tab-btn px-6 py-3 text-gray-600 font-semibold" data-tab="itsupport">
+                    <i class="fas fa-headset mr-2"></i>IT Support
+                </button>
+            </div>
+
+            <!-- Web Development Tab -->
+            <div id="webdev" class="tab-content active">
+                <div class="max-w-5xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="webdev-grid">
+
+                    <!-- QR Restaurant Ordering System Card -->
+                    <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden group cursor-pointer"
+                        onclick="openProjectModal('qr-restaurant')">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="QR.jpg" alt="QR Restaurant Ordering System"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white font-medium text-sm">ดูรายละเอียด <i
+                                        class="fas fa-arrow-right ml-1"></i></span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex gap-2 mb-3">
+                                <span class="project-tag">Go</span>
+                                <span class="project-tag">React</span>
+                                <span class="project-tag">PostgreSQL</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">QR Restaurant Ordering System</h3>
+                            <p class="text-gray-600 text-sm line-clamp-2">ระบบสั่งอาหารผ่าน QR Code แบบ Real-time
+                                ครบวงจร พร้อมหน้าจอจัดการสำหรับห้องครัวและแอดมิน</p>
+                        </div>
+                    </div>
+
+                    <!-- Add Project Card placeholder -->
+                    <div
+                        class="card-hover border-2 border-dashed border-gray-300 rounded-2xl p-8 flex flex-col items-center justify-center text-gray-400 min-h-[220px]">
+                        <i class="fas fa-plus-circle text-4xl mb-3"></i>
+                        <p class="text-sm font-medium">เพิ่มผลงาน Web Development</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- IT Support Tab -->
+            <div id="itsupport" class="tab-content">
+                <div class="max-w-5xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="itsupport-grid">
+
+                    <!-- IT Operations & Infrastructure Support Card -->
+                    <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden group cursor-pointer"
+                        onclick="openProjectModal('it-operations')">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="cctv.jpg" alt="IT Operations & Infrastructure Support"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white font-medium text-sm">ดูรายละเอียด <i
+                                        class="fas fa-arrow-right ml-1"></i></span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex gap-2 mb-3">
+                                <span class="project-tag">Network</span>
+                                <span class="project-tag">Infrastructure</span>
+                                <span class="project-tag">CCTV</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">IT Operations & Infrastructure Support</h3>
+                            <p class="text-gray-600 text-sm line-clamp-2">
+                                ดูแลและบริหารจัดการระบบโครงสร้างพื้นฐานด้านไอที ครอบคลุมทั้ง Network, Hardware และ
+                                Security</p>
+                        </div>
+                    </div>
+
+                    <!-- Internship Certificate Card -->
+                    <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden group cursor-pointer"
+                        onclick="openProjectModal('internship-certificate')">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="cofp.jpg" alt="Certificate of Internship Program"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                <span class="text-white font-medium text-sm">ดูรายละเอียด <i
+                                        class="fas fa-arrow-right ml-1"></i></span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex gap-2 mb-3">
+                                <span class="project-tag">Certificate</span>
+                                <span class="project-tag">Internship</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Certificate of Internship Program</h3>
+                            <p class="text-gray-600 text-sm line-clamp-2">ใบรับรองการฝึกประสบการณ์วิชาชีพ ณ โรงแรม
+                                Travelodge Nimman Chiang Mai แผนกการเงินและบัญชี</p>
+                        </div>
+                    </div>
+
+                    <!-- Add Project Card placeholder -->
+                    <div
+                        class="card-hover border-2 border-dashed border-gray-300 rounded-2xl p-8 flex flex-col items-center justify-center text-gray-400 min-h-[220px]">
+                        <i class="fas fa-plus-circle text-4xl mb-3"></i>
+                        <p class="text-sm font-medium">เพิ่มผลงาน IT Support</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">การศึกษา</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="card-hover bg-gradient-to-r from-primary to-secondary p-8 rounded-2xl shadow-xl text-white">
+                    <div class="flex items-start space-x-6">
+                        <div class="flex-shrink-0">
+                            <div
+                                class="w-20 h-20 bg-white rounded-full flex items-center justify-center text-primary text-2xl">
+                                <i class="fas fa-university"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-2xl font-bold mb-2">มหาวิทยาลัยราชภัฏเชียงใหม่</h3>
+                            <p class="text-xl text-blue-100 mb-4">สาขาคอมพิวเตอร์ธุรกิจ</p>
+                            <p class="text-blue-100 mb-4">คณะวิทยาศาสตร์และเทคโนโลยี</p>
+                            <div class="flex items-center space-x-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-calendar-alt mr-2"></i>
+                                    <span>จบการศึกษาแล้ว 2026</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-map-marker-alt mr-2"></i>
+                                    <span>เชียงใหม่</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 grid md:grid-cols-3 gap-6">
+                        <div class="bg-white/20 rounded-lg p-4 text-center">
+                            <i class="fas fa-laptop-code text-2xl mb-2"></i>
+                            <h4 class="font-semibold">Web Development</h4>
+                        </div>
+                        <div class="bg-white/20 rounded-lg p-4 text-center">
+                            <i class="fas fa-headset text-2xl mb-2"></i>
+                            <h4 class="font-semibold">IT Support</h4>
+                        </div>
+                        <div class="bg-white/20 rounded-lg p-4 text-center">
+                            <i class="fas fa-database text-2xl mb-2"></i>
+                            <h4 class="font-semibold">ระบบสารสนเทศ</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">ติดต่อฉัน</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mb-4"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    หากคุณสนใจในการร่วมงานหรือมีโครงการที่น่าสนใจ อย่าลังเลที่จะติดต่อมา!
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="max-w-xl mx-auto">
+                    <div class="space-y-8 text-center flex flex-col items-center">
+
+                        <div class="space-y-6 w-full max-w-sm text-left mx-auto">
+                            <div
+                                class="flex items-center space-x-4 bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                                <div
+                                    class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white flex-shrink-0">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">อีเมล</h4>
+                                    <p class="text-gray-600">boonma.p@outlook.com</p>
+                                </div>
+                            </div>
+
+                            <div
+                                class="flex items-center space-x-4 bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                                <div
+                                    class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-white flex-shrink-0">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">โทรศัพท์</h4>
+                                    <p class="text-gray-600">0882515257</p>
+                                </div>
+                            </div>
+
+                            <div
+                                class="flex items-center space-x-4 bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                                <div
+                                    class="w-12 h-12 bg-accent rounded-full flex items-center justify-center text-white flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">ที่อยู่</h4>
+                                    <p class="text-gray-600">เชียงใหม่</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex space-x-6 justify-center pt-4">
+                            <a href="https://www.facebook.com/noonv1/" target="_blank"
+                                class="w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition-all transform hover:scale-110 shadow-lg">
+                                <i class="fab fa-facebook-f text-xl"></i>
+                            </a>
+                            <a href="https://github.com/noonboonma" target="_blank"
+                                class="w-14 h-14 bg-gray-800 rounded-full flex items-center justify-center text-white hover:bg-gray-900 transition-all transform hover:scale-110 shadow-lg">
+                                <i class="fab fa-github text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <h3 class="text-2xl font-bold mb-2">บุญมา ปงคำ</h3>
+                <p class="text-gray-400 mb-6">Web Developer & IT Support</p>
+                <div class="flex justify-center space-x-6 mb-8 flex-wrap gap-y-2">
+                    <a href="#home" class="text-gray-400 hover:text-white transition-colors">หน้าแรก</a>
+                    <a href="#about" class="text-gray-400 hover:text-white transition-colors">เกี่ยวกับ</a>
+                    <a href="#skills" class="text-gray-400 hover:text-white transition-colors">ทักษะ</a>
+                    <a href="#portfolio" class="text-gray-400 hover:text-white transition-colors">ผลงาน</a>
+                    <a href="#education" class="text-gray-400 hover:text-white transition-colors">การศึกษา</a>
+                    <a href="#contact" class="text-gray-400 hover:text-white transition-colors">ติดต่อ</a>
+                </div>
+                <div class="border-t border-gray-700 pt-8">
+                    <p class="text-gray-400 text-sm">© 2026 บุญมา ปงคำ. สงวนลิขสิทธิ์.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Modal -->
+    <div id="projectModal" class="modal-overlay" onclick="if(event.target === this) closeProjectModal()">
+        <div class="modal-content">
+            <div class="close-modal" onclick="closeProjectModal()">
+                <i class="fas fa-times text-gray-600"></i>
+            </div>
+
+            <div id="modalBody" class="p-8">
+                <!-- Content will be injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Project Data
+        const projectsData = {
+            'qr-restaurant': {
+                title: 'QR Restaurant Ordering System',
+                description: 'ระบบจัดการร้านอาหารสมัยใหม่ที่ช่วยลดภาระงานของพนักงานและเพิ่มประสบการณ์ที่ดีให้กับลูกค้าด้วยเทคโนโลยี Real-time',
+                images: ['QR.jpg', 'fronted.jpg', 'Kitchen.jpg', 'backend.jpg'],
+                features: [
+                    { title: 'QR Code Ordering', desc: 'ลูกค้าสแกน QR Code เพื่อสั่งอาหารผ่านมือถือ' },
+                    { title: 'Real-time Updates', desc: 'แจ้งเตือนสถานะออเดอร์ทันทีด้วย WebSocket' },
+                    { title: 'Multi-role Interface', desc: 'แยกหน้าจอสำหรับ ลูกค้า, ห้องครัว, และผู้ดูแลระบบ' },
+                    { title: 'Kitchen Display', desc: 'หน้าจอแสดงออเดอร์สำหรับครัวแบบ real-time' },
+                    { title: 'Order Tracking', desc: 'ลูกค้าติดตามสถานะออเดอร์ได้ตลอดเวลา' }
+                ],
+                stack: {
+                    backend: ['Go (Golang)', 'Echo Framework', 'WebSocket', 'JWT', 'AWS S3'],
+                    frontend: ['React 19', 'Vite', 'Lucide React', 'Responsive Design'],
+                    database: ['PostgreSQL', 'GORM ORM']
+                },
+                architecture: [
+                    'Clean Architecture: แยก Domain, Feature และ Infrastructure',
+                    'Repository Pattern: จัดการการเข้าถึงข้อมูลอย่างมีโครงสร้าง',
+                    'Middleware System: จัดการ Authentication และ Authorization',
+                    'WebSocket Hub: จัดการการเชื่อมต่อ Real-time อย่างมีประสิทธิภาพ'
+                ]
+            },
+            'it-operations': {
+                title: 'IT Operations & Infrastructure Support',
+                description: 'ดูแลและบริหารจัดการระบบโครงสร้างพื้นฐานด้านไอที (IT Infrastructure) ภายในองค์กร ครอบคลุมทั้งระบบเครือข่าย, อุปกรณ์ความปลอดภัย และการสนับสนุนผู้ใช้งาน (User Support)',
+                images: ['cctv.jpg', 'reak.jpg', 'edit.jpg', 'claer.jpg'],
+                sections: [
+                    {
+                        title: 'Network Administration (ระบบเครือข่าย)',
+                        icon: 'fa-network-wired',
+                        items: [
+                            'VLAN Configuration: ออกแบบและแบ่งส่วนเครือข่าย (Network Segmentation) ด้วย VLAN เพื่อเพิ่มความปลอดภัย',
+                            'Access Point (AP) Configuration: ติดตั้งและตั้งค่า Access Point เพื่อกระจายสัญญาณ Wi-Fi ให้ครอบคลุมพื้นที่',
+                            'Access Switch Management: ติดตั้งและตั้งค่า Access Switch เพื่อเชื่อมต่ออุปกรณ์เข้ากับระบบหลัก',
+                            'Physical Infrastructure: ทักษะการเข้าหัวสายแลน (RJ45) และการจัดระเบียบตู้ Rack (Cable Management)'
+                        ]
+                    },
+                    {
+                        title: 'Computer & Software Support (การสนับสนุนด้านเทคนิค)',
+                        icon: 'fa-desktop',
+                        items: [
+                            'Hardware Troubleshooting: วิเคราะห์และแก้ไขปัญหา PC/Laptop และการอัปเกรดอะไหล่',
+                            'Software & OS Installation: ติดตั้งระบบปฏิบัติการ Windows และซอฟต์แวร์เฉพาะทาง',
+                            'Multimedia Setup: ติดตั้งและปรับแต่งระบบ TV Tuning และระบบภาพและเสียง'
+                        ]
+                    },
+                    {
+                        title: 'Security & Maintenance (ความปลอดภัยและการบำรุงรักษา)',
+                        icon: 'fa-shield-halved',
+                        items: [
+                            'CCTV Installation: ติดตั้งและตั้งค่าระบบกล้องวงจรปิด รวมถึงระบบดูออนไลน์',
+                            'Preventive Maintenance: ตรวจสอบและบำรุงรักษาอุปกรณ์ Network และคอมพิวเตอร์อย่างสม่ำเสมอ'
+                        ]
+                    }
+                ]
+            },
+            'internship-certificate': {
+                title: 'Certificate of Internship Program',
+                description: 'ใบรับรองการผ่านการฝึกงานโครงการฝึกประสบการณ์วิชาชีพ เพื่อพัฒนาทักษะการทำงานในสถานประกอบการจริง',
+                images: ['cofp.jpg'],
+                sections: [
+                    {
+                        title: 'ข้อมูลการฝึกงาน',
+                        icon: 'fa-id-card',
+                        items: [
+                            'หน่วยงานที่ฝึกงาน: แผนกการเงินและบัญชี (Finance & Accounting Department)',
+                            'ตำแหน่ง: IT Support',
+                            'สถานที่: โรงแรม Travelodge Nimman Chiang Mai'
+                        ]
+                    },
+                    {
+                        title: 'ความสำเร็จ',
+                        icon: 'fa-certificate',
+                        items: [
+                            'ผ่านการฝึกงานตามหลักสูตรและเกณฑ์ที่สถานประกอบการกำหนด',
+                            'ได้รับประสบการณ์ตรงในการสนับสนุนงานด้านไอทีในอุตสาหกรรมการบริการ'
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // Project Modal Functions
+        function openProjectModal(projectId) {
+            const data = projectsData[projectId];
+            if (!data) return;
+
+            const modal = document.getElementById('projectModal');
+            const body = document.getElementById('modalBody');
+
+            let detailHtml = '';
+
+            // Handle Web Projects (with stack)
+            if (data.stack) {
+                let backendHtml = '';
+                data.stack.backend.forEach(s => backendHtml += `<span class="bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full text-xs font-semibold mr-2 mb-2 inline-block border border-indigo-100">${s}</span>`);
+
+                let frontendHtml = '';
+                data.stack.frontend.forEach(s => frontendHtml += `<span class="bg-cyan-50 text-cyan-700 px-3 py-1 rounded-full text-xs font-semibold mr-2 mb-2 inline-block border border-cyan-100">${s}</span>`);
+
+                let databaseHtml = '';
+                data.stack.database.forEach(s => databaseHtml += `<span class="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-xs font-semibold mr-2 mb-2 inline-block border border-emerald-100">${s}</span>`);
+
+                let featuresHtml = '';
+                data.features.forEach(f => featuresHtml += `
+                    <div class="flex items-start gap-3 bg-gray-50 p-3 rounded-xl">
+                        <div class="mt-1 bg-green-100 p-1 rounded-full flex-shrink-0"><i class="fas fa-check text-[10px] text-green-600"></i></div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-sm">${f.title}</h4>
+                            <p class="text-gray-600 text-xs">${f.desc}</p>
+                        </div>
+                    </div>
+                `);
+
+                let archHtml = '';
+                data.architecture.forEach(a => archHtml += `<li class="text-sm text-gray-600 mb-2 flex items-center gap-2"><i class="fas fa-layer-group text-primary text-[10px]"></i> ${a}</li>`);
+
+                detailHtml = `
+                    <div class="mb-8">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                            <i class="fas fa-star text-yellow-400"></i> คุณสมบัติหลัก
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            ${featuresHtml}
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                            <i class="fas fa-tools text-primary"></i> Technical Stack
+                        </h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Backend</h4>
+                                <div class="flex flex-wrap">${backendHtml}</div>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Frontend</h4>
+                                <div class="flex flex-wrap">${frontendHtml}</div>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Database</h4>
+                                <div class="flex flex-wrap">${databaseHtml}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                            <i class="fas fa-sitemap text-secondary"></i> สถาปัตยกรรมระบบ
+                        </h3>
+                        <ul class="space-y-1">
+                            ${archHtml}
+                        </ul>
+                    </div>
+                `;
+            }
+            // Handle IT Support Projects (with sections)
+            else if (data.sections) {
+                data.sections.forEach(sec => {
+                    let itemsHtml = '';
+                    sec.items.forEach(item => {
+                        itemsHtml += `<li class="text-sm text-gray-600 mb-2 flex items-start gap-2"><i class="fas fa-circle-check text-green-500 text-[10px] mt-1"></i> <span>${item}</span></li>`;
+                    });
+
+                    detailHtml += `
+                        <div class="mb-8">
+                            <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                                <i class="fas ${sec.icon || 'fa-check-circle'} text-primary"></i> ${sec.title}
+                            </h3>
+                            <ul class="space-y-1 bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                                ${itemsHtml}
+                            </ul>
+                        </div>
+                    `;
+                });
+            }
+
+            let thumbsHtml = '';
+            data.images.forEach((img, idx) => {
+                thumbsHtml += `
+                    <div class="thumb-item ${idx === 0 ? 'active' : ''}" onclick="changeGalleryImage(this, '${img}')">
+                        <img src="${img}" alt="Thumbnail">
+                    </div>
+                `;
+            });
+
+            body.innerHTML = `
+                <div class="grid lg:grid-cols-2 gap-10">
+                    <div class="order-2 lg:order-1">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">${data.title}</h2>
+                        <p class="text-gray-600 mb-8 leading-relaxed">${data.description}</p>
+                        ${detailHtml}
+                    </div>
+                    
+                    <div class="order-1 lg:order-2">
+                        <div class="gallery-main shadow-inner border border-gray-100 mb-4">
+                            <img id="mainGalleryImg" src="${data.images[0]}" alt="${data.title}">
+                        </div>
+                        <div class="gallery-thumbs">
+                            ${thumbsHtml}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function changeGalleryImage(el, src) {
+            document.getElementById('mainGalleryImg').src = src;
+            document.querySelectorAll('.thumb-item').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', function () {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Navbar scroll
+        window.addEventListener('scroll', function () {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('bg-white/95');
+                nav.classList.remove('bg-white/90');
+            } else {
+                nav.classList.add('bg-white/90');
+                nav.classList.remove('bg-white/95');
+            }
+        });
+
+        // Portfolio Tab switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Skills Tab switching
+        document.querySelectorAll('.skills-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.skills-tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.skills-pane').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.target).classList.add('active');
+            });
+        });
+
+        // Contact form
+        document.querySelector('form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check mr-2"></i>ส่งสำเร็จแล้ว!';
+            btn.disabled = true;
+            btn.classList.remove('from-primary', 'to-secondary');
+            btn.classList.add('from-green-500', 'to-green-600');
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                btn.classList.add('from-primary', 'to-secondary');
+                btn.classList.remove('from-green-500', 'to-green-600');
+                this.reset();
+            }, 3000);
+        });
+    </script>
+</body>
+
+</html>
